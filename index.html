@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Registrasi</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f7f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      width: 350px;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Form Registrasi</h2>
+    <label>Nama Depan</label>
+    <input type="text" id="namaDepan" placeholder="Masukkan Nama Depan">
+
+    <label>Nama Belakang</label>
+    <input type="text" id="namaBelakang" placeholder="Masukkan Nama Belakang">
+
+    <label>Nilai Angka</label>
+    <input type="number" id="nilaiAngka" placeholder="Masukkan Nilai">
+
+    <button onclick="tampilkanData()">Kirim</button>
+  </div>
+
+  <script>
+    function tampilkanData() {
+      const depan = document.getElementById("namaDepan").value;
+      const belakang = document.getElementById("namaBelakang").value;
+      const nilai = parseFloat(document.getElementById("nilaiAngka").value);
+
+      // Konversi nilai angka ke huruf
+      let huruf;
+      if (nilai >= 85) huruf = "A";
+      else if (nilai >= 75) huruf = "B";
+      else if (nilai >= 65) huruf = "C";
+      else if (nilai >= 55) huruf = "D";
+      else huruf = "E";
+
+      console.log("Nama Lengkap:", depan + " " + belakang);
+      console.log("Nilai Angka:", nilai);
+      console.log("Nilai Huruf:", huruf);
+
+      alert(
+        `Nama Lengkap: ${depan} ${belakang}\nNilai Angka: ${nilai}\nNilai Huruf: ${huruf}`
+      );
+    }
+  </script>
+</body>
+</html>
